@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolver Duel - Comic Shooter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-layer">
+            <div id="character-select-screen" class="screen">
+                <h1>Choose Your Character</h1>
+                <div id="character-list" class="character-grid"></div>
+                <button id="start-game-btn" class="btn-large" disabled>Start Game</button>
+            </div>
+
+            <div id="game-screen" class="screen hidden">
+                <canvas id="gameCanvas" width="1200" height="600"></canvas>
+                <div id="hud">
+                    <div id="player-info" class="info-bar">
+                        <span id="player-name">Player</span>
+                        <div id="player-health" class="health-bar">
+                            <div id="player-health-fill" class="health-fill"></div>
+                        </div>
+                    </div>
+                    <div id="enemy-info" class="info-bar">
+                        <div id="enemy-health" class="health-bar">
+                            <div id="enemy-health-fill" class="health-fill"></div>
+                        </div>
+                        <span id="enemy-name">Enemy</span>
+                    </div>
+                    <div id="game-status" class="status-text"></div>
+                </div>
+            </div>
+
+            <div id="end-screen" class="screen hidden">
+                <div id="result-banner">
+                    <h1 id="result-text"></h1>
+                    <p id="result-message"></p>
+                </div>
+                <button id="restart-btn" class="btn-large">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main game module -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

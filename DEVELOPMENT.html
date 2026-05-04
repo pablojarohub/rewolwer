@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Guide - Revolver Duel</title>
+    <style>
+        body {
+            font-family: 'Monaco', 'Courier New', monospace;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2, h3 { color: #2c3e50; }
+        code {
+            background: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .module-card {
+            background: white;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .module-card h3 { margin-top: 0; }
+        .highlight {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        ul { margin: 15px 0; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <h1>🎮 Revolver Duel - Development Guide</h1>
+    
+    <h2>📋 Project Overview</h2>
+    <p>
+        Revolver Duel is a modular, 2D arcade-style fighting game built with HTML5 Canvas 
+        and vanilla JavaScript using the Revealing Module Pattern for clean architecture.
+    </p>
+
+    <h2>🏗️ Module Architecture</h2>
+
+    <div class="module-card">
+        <h3>utils.js</h3>
+        <p><strong>Purpose:</strong> Shared utility functions</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>random(min, max)</code> - Random integer</li>
+            <li><code>randomFloat(min, max)</code> - Random float</li>
+            <li><code>distance(x1, y1, x2, y2)</code> - Calculate distance</li>
+            <li><code>clamp(value, min, max)</code> - Clamp value</li>
+            <li><code>checkCollision(rect1, rect2)</code> - Collision detection</li>
+            <li><code>getElement(id)</code> - DOM helper</li>
+        </ul>
+    </div>
+
+    <div class="module-card">
+        <h3>audioHelper.js</h3>
+        <p><strong>Purpose:</strong> Sound generation via Web Audio API</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>playShootSound()</code> - Gunshot sound</li>
+            <li><code>playHitSound()</code> - Impact sound</li>
+        </ul>
+    </div>
+
+    <div class="module-card">
+        <h3>effects.js</h3>
+        <p><strong>Purpose:</strong> Particle effects system</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>createSmoke(x, y, count)</code> - Smoke particles</li>
+            <li><code>createImpact(x, y, count, color)</code> - Impact particles</li>
+            <li><code>createMuzzleFlash(x, y)</code> - Muzzle flash</li>
+            <li><code>update(deltaTime)</code> - Update all particles</li>
+            <li><code>render(ctx)</code> - Render particles</li>
+            <li><code>clear()</code> - Clear all particles</li>
+        </ul>
+    </div>
+
+    <div class="module-card">
+        <h3>player.js</h3>
+        <p><strong>Purpose:</strong> Player character and input handling</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>init(character, x, y)</code> - Initialize player</li>
+            <li><code>update(deltaTime, groundLevel)</code> - Update physics</li>
+            <li><code>shoot()</code> - Fire a bullet</li>
+            <li><code>takeDamage(amount)</code> - Take damage</li>
+            <li><code>render(ctx)</code> - Draw player</li>
+            <li><code>drawCharacter(ctx, x, y, character, isEnemy)</code> - Draw any character</li>
+            <li><code>getState()</code> - Get current state</li>
+        </ul>
+        <p><strong>Input Keys:</strong> Arrow keys, WASD, Space, Enter</p>
+    </div>
+
+    <div class="module-card">
+        <h3>enemy.js</h3>
+        <p><strong>Purpose:</strong> AI opponent</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>init(character, x, y, gameState)</code> - Initialize enemy</li>
+            <li><code>update(deltaTime, playerState, groundLevel)</code> - AI logic</li>
+            <li><code>shoot()</code> - Fire a bullet</li>
+            <li><code>takeDamage(amount)</code> - Take damage</li>
+            <li><code>render(ctx)</code> - Draw enemy</li>
+            <li><code>getState()</code> - Get current state</li>
+        </ul>
+        <p><strong>Features:</strong> Difficulty-aware AI, dynamic decision making</p>
+    </div>
+
+    <div class="module-card">
+        <h3>ui.js</h3>
+        <p><strong>Purpose:</strong> UI and screen management</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>init()</code> - Initialize UI</li>
+            <li><code>showScreen(screenName)</code> - Show/hide screens</li>
+            <li><code>updateHealthBar(elementId, current, max)</code> - Update health</li>
+            <li><code>setGameStatus(message)</code> - Display status text</li>
+            <li><code>showEndScreen(winner, loser)</code> - Show game over</li>
+            <li><code>setPlayerName(name)</code> - Update player name</li>
+            <li><code>setEnemyName(name)</code> - Update enemy name</li>
+        </ul>
+    </div>
+
+    <div class="module-card">
+        <h3>game.js</h3>
+        <p><strong>Purpose:</strong> Core game engine and loop</p>
+        <p><strong>Exports:</strong></p>
+        <ul>
+            <li><code>init()</code> - Initialize game</li>
+            <li><code>start(playerCharacter)</code> - Start game round</li>
+        </ul>
+        <p><strong>Responsibilities:</strong></p>
+        <ul>
+            <li>Game loop (update + render)</li>
+            <li>Bullet management and collision</li>
+            <li>Screen shake effects</li>
+            <li>Win condition checking</li>
+            <li>Canvas rendering pipeline</li>
+        </ul>
+    </div>
+
+    <h2>🔄 Data Flow Example</h2>
+    <pre>User presses Enter
+    ↓
+game.js detects key press
+    ↓
+Player.shoot() creates bullet object
+    ↓
+Effects.createMuzzleFlash() adds particles
+    ↓
+Bullet moves each frame via game loop
+    ↓
+Collision detected with enemy
+    ↓
+Enemy.takeDamage() reduces health
+    ↓
+Effects.createImpact() visual feedback
+    ↓
+UI.updateHealthBar() updates display
+    ↓
+Enemy health ≤ 0?
+    ↓
+Game.endGame() shows end screen</pre>
+
+    <h2>🛠️ Development Tips</h2>
+
+    <div class="highlight">
+        <strong>✅ DO:</strong>
+        <ul>
+            <li>Keep modules focused (single responsibility)</li>
+            <li>Use consistent naming conventions</li>
+            <li>Return clean public APIs from modules</li>
+            <li>Use Utils helper functions</li>
+            <li>Test in console for debugging</li>
+            <li>Maintain separation of concerns</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>❌ DON'T:</strong>
+        <ul>
+            <li>Create global variables</li>
+            <li>Tightly couple modules</li>
+            <li>Put rendering logic in game logic</li>
+            <li>Use inline event handlers in HTML</li>
+            <li>Mix concerns in a single function</li>
+        </ul>
+    </div>
+
+    <h2>📝 Adding a New Feature Example</h2>
+    <p><strong>Scenario: Add a heal power-up</strong></p>
+    <pre>// 1. Extend effects.js
+Effects.createHealEffect = function(x, y) {
+    // Particle effect for healing
+};
+
+// 2. Extend game.js collision handling
+if (powerupCollision) {
+    Player.heal(25);
+    Effects.createHealEffect(x, y);
+}
+
+// 3. Test in game loop
+// Game automatically calls new code</pre>
+
+    <h2>🎨 Character Data Structure</h2>
+    <pre>Characters.NEW_CHARACTER = {
+    id: 'unique_id',           // Used for identification
+    name: 'Display Name',      // Shown in UI
+    maxHealth: 100,            // Starting health
+    speed: 5,                  // Movement speed
+    color: '#FF0000',          // Primary color (for selection)
+    description: 'Text'        // Tooltip/description
+};</pre>
+
+    <h2>🐛 Common Debug Scenarios</h2>
+
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="background:#ecf0f1;">
+            <th style="border:1px solid #bdc3c7; padding:10px; text-align:left;">Issue</th>
+            <th style="border:1px solid #bdc3c7; padding:10px; text-align:left;">Solution</th>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Bullets not appearing</td>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Check playerShootCooldown in game.js, verify Enter key detection</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Character not rendering</td>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Verify character ID matches drawCharacter() case statement</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Enemy doesn't move</td>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Check enemy AI decision making in enemy.js makeDecision()</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Collision not detecting</td>
+            <td style="border:1px solid #bdc3c7; padding:10px;">Verify Utils.checkCollision() rectangles in game.js</td>
+        </tr>
+    </table>
+
+    <h2>📊 Performance Considerations</h2>
+    <ul>
+        <li><strong>Canvas rendering:</strong> Much faster than DOM manipulation</li>
+        <li><strong>Particle system:</strong> Reuses objects to avoid garbage collection</li>
+        <li><strong>Delta time:</strong> Frame-rate independent updates</li>
+        <li><strong>Screen shake:</strong> Only when necessary (impacts performance slightly)</li>
+        <li><strong>Collision detection:</strong> Simple AABB (axis-aligned bounding box)</li>
+    </ul>
+
+    <h2>🚀 Next Steps</h2>
+    <ol>
+        <li>Open <code>index.html</code> in browser</li>
+        <li>Play a round to understand mechanics</li>
+        <li>Open DevTools (F12) and check console</li>
+        <li>Read through modules in order: utils → effects → player → enemy → ui → game</li>
+        <li>Experiment: Try modifying values like speed, damage, or health</li>
+        <li>Extend: Add new features following the module pattern</li>
+    </ol>
+
+    <hr style="margin: 40px 0; border:none; border-top: 2px solid #bdc3c7;">
+    <footer style="text-align:center; color:#7f8c8d; font-size:0.9em;">
+        <p>Revolver Duel Development Guide | Made with HTML5 Canvas & Vanilla JavaScript</p>
+    </footer>
+</body>
+</html>
